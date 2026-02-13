@@ -53,6 +53,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3166826765
+    locked: 0
   - name: Hold Line
     uniqueID: 3230830227
     locked: 0
