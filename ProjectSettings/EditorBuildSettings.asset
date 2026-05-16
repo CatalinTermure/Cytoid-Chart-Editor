@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/HitsoundOffsetScene.unity
+    guid: 9b3163b82e3bf804981b30921a0e39e2
+  - enabled: 1
     path: Assets/Scenes/LevelSelectScene.unity
     guid: 813f65dade643ea48b1afae58f50cc3d
   - enabled: 1
