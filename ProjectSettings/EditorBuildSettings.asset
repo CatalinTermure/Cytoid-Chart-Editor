@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/LevelSelectScene.unity
     guid: 813f65dade643ea48b1afae58f50cc3d
   - enabled: 1
+    path: Assets/Scenes/ChartEditScene.unity
+    guid: efb48a9a262a04840888a5767b3f8bdd
+  - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
@@ -26,5 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/StoryboardScene.unity
     guid: 49b32d5f656f19948ad5be3c0593dac0
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 5c0ffc3708324f04e8e06c875dd6371c,
+      type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 7c7e25418943ed94ca84281e2ff54acb,
+      type: 3}
   m_UseUCBPForAssetBundles: 0

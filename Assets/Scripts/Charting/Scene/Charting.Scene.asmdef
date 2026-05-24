@@ -1,0 +1,17 @@
+{
+    "name": "Charting.Scene",
+    "rootNamespace": "",
+    "references": [
+        "GUID:9f91ba40a4da3a34d808551834ae19d2",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -25,13 +25,13 @@ namespace CCE.Core
         {
             if (GlobalState.CurrentChart != null)
             {
-                NavigateToScene("MainScene");
+                NavigateToScene("ChartEditScene");
             }
         }
 
         public static void NavigateToMainScreenUnsafe()
         {
-            NavigateToScene("MainScene");
+            NavigateToScene("ChartEditScene");
         }
 
         public static void NavigateToLevelOptions()
@@ -58,7 +58,7 @@ namespace CCE.Core
             GlobalState.AudioManager.LoadAudio(audio, true);
             GlobalState.LoadLevel(level);
             GlobalState.LoadChart(chartFileData);
-            NavigateToScene("MainScene");
+            NavigateToScene("ChartEditScene");
         }
 
         private static void NavigateToScene(string sceneName)
