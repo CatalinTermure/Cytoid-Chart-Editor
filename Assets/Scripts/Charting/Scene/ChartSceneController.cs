@@ -1,3 +1,4 @@
+using CCE.Data;
 using CCE.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,7 +24,7 @@ namespace CCE.Charting.Scene
         private void Start()
         {
             _playAreaRenderer.BeatDivisor = 8;
-            _playAreaRenderer.VerticalLineCount = 24;
+            _playAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
         }
 
         private void Update()
