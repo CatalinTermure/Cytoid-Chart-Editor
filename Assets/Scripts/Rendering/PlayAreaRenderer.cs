@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
+using CCE.Data;
 using UnityEngine;
 
 namespace CCE.Rendering
 {
-    public class PlayAreaRenderer : IPlayAreaRenderer
+    public class PlayAreaRenderer : IPlayAreaRenderer, IBeatDivisorChangedListener
     {
         // The width of the line in the line prefab
         private const float LineWidth = 0.1f;
@@ -31,19 +32,15 @@ namespace CCE.Rendering
             };
         }
 
+        public void OnBeatDivisorChanged(int beatDivisor)
+        {
+            _beatDivisor = beatDivisor;
+            Render();
+        }
+
         public bool IsInsidePlayArea(Vector2 position)
         {
             return _playAreaRect.Contains(position);
-        }
-
-        public int BeatDivisor
-        {
-            get => _beatDivisor;
-            set
-            {
-                _beatDivisor = value;
-                Render();
-            }
         }
 
         public int VerticalLineCount
