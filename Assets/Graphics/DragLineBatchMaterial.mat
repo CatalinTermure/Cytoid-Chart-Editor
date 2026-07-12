@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: LineBatchMaterial
+  m_Name: DragLineBatchMaterial
   m_Shader: {fileID: 4800000, guid: 8bdadcb9b56915947a1cb199d5b0f32d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
