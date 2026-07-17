@@ -33,7 +33,7 @@ namespace CCE.Charting.Scene
         private void OnTap()
         {
             var worldPosition = Camera.main.ScreenToWorldPoint(Pointer.current.position.ReadValue());
-            Debug.Log($"Mouse Position: {worldPosition}");
+            if (_playAreaRenderer.IsInsidePlayArea(worldPosition)) Debug.Log($"Mouse Position: {worldPosition}");
         }
     }
 }
