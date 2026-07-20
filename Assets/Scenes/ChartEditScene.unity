@@ -4030,6 +4030,23 @@ MonoBehaviour:
   linePrefab: {fileID: 7172673242623947715, guid: f848e1e112ec6d148b6a401aa1656218,
     type: 3}
   beatDivisorController: {fileID: 1217892499}
+  prefabs:
+    ClickNote: {fileID: 3318615403950730174, guid: 0dd82537b7370064e952f42af8f9c426,
+      type: 3}
+    HoldNote: {fileID: 8228104545510126005, guid: c1205474cc476d24aaa4fe008b170877,
+      type: 3}
+    LongHoldNote: {fileID: 492882668290676778, guid: a970cec48a815744cbb9f9d2e4469384,
+      type: 3}
+    DragHeadNote: {fileID: 9123791298504511215, guid: 1980575f794407942b94f690d752fe7a,
+      type: 3}
+    DragChildNote: {fileID: 4097558142101695417, guid: e873432d87eb60f419e179e13369ba9b,
+      type: 3}
+    FlickNote: {fileID: 709623842097727893, guid: a55135e6e70847e4b9ee1f60fd7f1a63,
+      type: 3}
+    CDragHeadNote: {fileID: 4340750657196764792, guid: 85720214b85a7034caddd1f6a72a2a0e,
+      type: 3}
+  quadMesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+  dragLineMaterial: {fileID: 2100000, guid: eb1dc9f83629caf45b393932ae68bd28, type: 2}
 --- !u!114 &2387732458564573627
 MonoBehaviour:
   m_ObjectHideFlags: 0
