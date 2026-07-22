@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CCE.Audio;
 using CCE.Data;
 using CCE.Rendering;
 using CCE.Rendering.Notes;
@@ -16,6 +17,7 @@ namespace CCE.Charting.Scene
         [SerializeField] private Mesh quadMesh;
         [SerializeField] private Material dragLineMaterial;
         private readonly List<IChartChangedListener> _chartChangedListeners = new();
+        private IAudioManager _audioManager;
         private Chart _chart;
         private IChartToScreenCoordinatesConverter _chartToScreenConverter;
         private DragLineManager _dragLineManager;
@@ -23,6 +25,7 @@ namespace CCE.Charting.Scene
         private NoteSpawner _noteSpawner;
         private IPlayAreaRenderer _playAreaRenderer;
         private ILevelRenderer _playbackRenderer;
+        private double CurrentTime => _audioManager.Time + _chart.MusicOffset;
 
         private void Awake()
         {
@@ -44,22 +47,25 @@ namespace CCE.Charting.Scene
                 _chartToScreenConverter);
             _dragLineManager = new DragLineManager(quadMesh, dragLineMaterial, _noteSpawner, _chartToScreenConverter);
             _playbackRenderer = new PlaybackRenderer(_noteSpawner, _chartToScreenConverter);
+
+            _audioManager = AudioManagerProvider.AudioManager;
         }
 
         private void Start()
         {
             _playAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
+            _audioManager.Play();
         }
 
         private void Update()
         {
             if (Pointer.current.press.wasPressedThisFrame) OnTap();
-            OnTimelineChanged(Time.time);
+            OnTimelineChanged(CurrentTime);
         }
 
         private void OnTap()
         {
-            var worldPosition = Camera.main.ScreenToWorldPoint(Pointer.current.position.ReadValue());
+            var worldPosition = Camera.main!.ScreenToWorldPoint(Pointer.current.position.ReadValue());
             if (_playAreaRenderer.IsInsidePlayArea(worldPosition)) Debug.Log($"Mouse Position: {worldPosition}");
         }
 

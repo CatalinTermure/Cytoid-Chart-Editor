@@ -1,21 +1,22 @@
 {
-    "name": "Charting.Scene",
-    "rootNamespace": "CCE",
-    "references": [
-        "GUID:9f91ba40a4da3a34d808551834ae19d2",
-        "GUID:75469ad4d38634e559750d17036d5f7c",
-        "GUID:3ff83e6f29e304942b461a5cbe0f670b",
-        "GUID:b4f7d1bce6144faf92c29d6f8e53a81c",
-        "GUID:6055be8ebefd69e48b49212b09b47b2f",
-        "GUID:99d018cf9483028458c99fff0fc1617b"
-    ],
-    "includePlatforms": [],
-    "excludePlatforms": [],
-    "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
-    "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
-    "noEngineReferences": false
+  "name": "Charting.Scene",
+  "rootNamespace": "CCE",
+  "references": [
+    "GUID:9f91ba40a4da3a34d808551834ae19d2",
+    "GUID:75469ad4d38634e559750d17036d5f7c",
+    "GUID:3ff83e6f29e304942b461a5cbe0f670b",
+    "GUID:b4f7d1bce6144faf92c29d6f8e53a81c",
+    "GUID:6055be8ebefd69e48b49212b09b47b2f",
+    "GUID:99d018cf9483028458c99fff0fc1617b",
+    "GUID:6190b59e83958664d8460759c0030d9c"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
 }
