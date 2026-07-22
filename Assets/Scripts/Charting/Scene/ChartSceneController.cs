@@ -21,26 +21,25 @@ namespace CCE.Charting.Scene
         private Chart _chart;
         private IChartToScreenCoordinatesConverter _chartToScreenConverter;
         private DragLineManager _dragLineManager;
+        private IEditAreaRenderer _editAreaRenderer;
         private ILevelRenderer _editModeRenderer;
         private NoteSpawner _noteSpawner;
-        private IPlayAreaRenderer _playAreaRenderer;
         private ILevelRenderer _playbackRenderer;
         private double CurrentTime => _audioManager.Time + _chart.MusicOffset;
 
         private void Awake()
         {
             var playAreaRect = new Rect(-12, -6, 24, 12);
+            _chartToScreenConverter = new ChartToScreenCoordinatesConverter(playAreaRect);
 
-            var playAreaRenderer = new PlayAreaRenderer(linePrefab, playAreaRect);
-            _playAreaRenderer = playAreaRenderer;
-            beatDivisorController.AddListener(playAreaRenderer);
+            var editAreaRenderer = new EditAreaRenderer(linePrefab, _chartToScreenConverter);
+            _editAreaRenderer = editAreaRenderer;
+            beatDivisorController.AddListener(editAreaRenderer);
 
             _chart = CurrentChartProvider.CurrentChart;
 
             _chartChangedListeners.Add(new NoteTimingCalculator(_chart));
             _chartChangedListeners.Add(new NoteVisualsCalculator(_chart));
-
-            _chartToScreenConverter = new ChartToScreenCoordinatesConverter(playAreaRect);
 
             var chartObjectPool = new ChartObjectPool(prefabs);
             _noteSpawner = new NoteSpawner(chartObjectPool, CurrentChartProvider.CurrentChart,
@@ -53,7 +52,7 @@ namespace CCE.Charting.Scene
 
         private void Start()
         {
-            _playAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
+            _editAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
             _audioManager.Play();
         }
 
@@ -66,7 +65,10 @@ namespace CCE.Charting.Scene
         private void OnTap()
         {
             var worldPosition = Camera.main!.ScreenToWorldPoint(Pointer.current.position.ReadValue());
-            if (_playAreaRenderer.IsInsidePlayArea(worldPosition)) Debug.Log($"Mouse Position: {worldPosition}");
+            var chartPosition = new Vector2(_chartToScreenConverter.ChartXFromScreenX(worldPosition.x),
+                _chartToScreenConverter.ChartYFromScreenY(worldPosition.y));
+            if (chartPosition.x is > 0.0f and < 1.0f && chartPosition.y is > 0.0f and < 1.0f)
+                Debug.Log($"Mouse Position: {worldPosition}");
         }
 
         private void OnTimelineChanged(double time)
