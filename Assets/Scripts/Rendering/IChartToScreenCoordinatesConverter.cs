@@ -1,4 +1,3 @@
-
 namespace CCE.Rendering
 {
     public interface IChartToScreenCoordinatesConverter
@@ -14,6 +13,8 @@ namespace CCE.Rendering
         float AspectRatio { get; }
 
         float ScreenXFromChartX(double chartX);
-        public float ScreenYFromChartY(double chartY);
+        float ScreenYFromChartY(double chartY);
+        float ChartXFromScreenX(float screenX);
+        float ChartYFromScreenY(float screenY);
     }
 }

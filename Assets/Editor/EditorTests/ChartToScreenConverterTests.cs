@@ -8,17 +8,17 @@ namespace CCE.EditorTests
     {
         private static Rect GetDefaultPlayAreaRect()
         {
-            float aspectRatio = 16.0f / 9.0f;
-            float height = 10.0f;
-            float width = aspectRatio * height;
+            var aspectRatio = 16.0f / 9.0f;
+            var height = 10.0f;
+            var width = aspectRatio * height;
             return new Rect(-width / 2.0f, -height / 2.0f, width, height);
         }
 
         private static Rect GetOffsetSmallPlayAreaRect()
         {
-            float aspectRatio = 16.0f / 9.0f;
-            float height = 5.0f;
-            float width = aspectRatio * height;
+            var aspectRatio = 16.0f / 9.0f;
+            var height = 5.0f;
+            var width = aspectRatio * height;
             return new Rect(-width / 2.0f + 2.5f, -height / 2.0f, width, height);
         }
 
@@ -61,6 +61,7 @@ namespace CCE.EditorTests
 
             Assert.AreEqual(1.7876f, converter.DragHeadNoteSize, 0.001f);
         }
+
         [Test]
         public void CDragHeadNoteSizeCorrect()
         {
@@ -88,6 +89,16 @@ namespace CCE.EditorTests
         }
 
         [Test]
+        public void ChartXFromScreenXCorrect()
+        {
+            var converter = new ChartToScreenCoordinatesConverter(GetDefaultPlayAreaRect());
+
+            Assert.AreEqual(0.5f, converter.ChartXFromScreenX(0.0f), 0.01f);
+            Assert.AreEqual(0.75f, converter.ChartXFromScreenX(3.64f), 0.01f);
+            Assert.AreEqual(0.25f, converter.ChartXFromScreenX(-3.64f), 0.01f);
+        }
+
+        [Test]
         public void ScreenYFromChartYCorrect()
         {
             var converter = new ChartToScreenCoordinatesConverter(GetDefaultPlayAreaRect());
@@ -95,6 +106,16 @@ namespace CCE.EditorTests
             Assert.AreEqual(-0.23f, converter.ScreenYFromChartY(0.5f), 0.01f);
             Assert.AreEqual(1.52f, converter.ScreenYFromChartY(0.75f), 0.01f);
             Assert.AreEqual(-1.99f, converter.ScreenYFromChartY(0.25f), 0.01f);
+        }
+
+        [Test]
+        public void ChartYFromScreenYCorrect()
+        {
+            var converter = new ChartToScreenCoordinatesConverter(GetDefaultPlayAreaRect());
+
+            Assert.AreEqual(0.5f, converter.ChartYFromScreenY(-0.23f), 0.01f);
+            Assert.AreEqual(0.75f, converter.ChartYFromScreenY(1.52f), 0.01f);
+            Assert.AreEqual(0.25f, converter.ChartYFromScreenY(-1.99f), 0.01f);
         }
 
         [Test]
@@ -212,6 +233,24 @@ namespace CCE.EditorTests
             var converter = new ChartToScreenCoordinatesConverter(rect);
 
             Assert.AreEqual(1.0f, converter.AspectRatio, 0.01f);
+        }
+
+        [Test]
+        public void ChartXToScreenXAndBackCorrect_DefaultRect()
+        {
+            var converter = new ChartToScreenCoordinatesConverter(GetDefaultPlayAreaRect());
+
+            for (var x = 0.0f; x <= 1.0f; x += 0.1f)
+                Assert.AreEqual(x, converter.ChartXFromScreenX(converter.ScreenXFromChartX(x)), 0.01f);
+        }
+
+        [Test]
+        public void ChartYToScreenYAndBackCorrect_DefaultRect()
+        {
+            var converter = new ChartToScreenCoordinatesConverter(GetDefaultPlayAreaRect());
+
+            for (var y = 0.0f; y <= 1.0f; y += 0.1f)
+                Assert.AreEqual(y, converter.ChartYFromScreenY(converter.ScreenYFromChartY(y)), 0.01f);
         }
     }
 }

@@ -8,62 +8,7 @@ namespace CCE.Tests.Rendering
 {
     public class NoteSpawnerTests
     {
-        private class ChartObjectPoolWithTracking : ChartObjectPool
-        {
-            public int GetNoteCallCount = 0;
-            public int ReturnToPoolCallCount = 0;
-            public NoteType LastRequestedType;
-
-            public ChartObjectPoolWithTracking() : base(new NotePrefabs
-            {
-                ClickNote = Resources.Load<GameObject>("Click Note new"),
-                FlickNote = Resources.Load<GameObject>("Flick Note New"),
-                DragHeadNote = Resources.Load<GameObject>("Drag Head Note New"),
-                DragChildNote = Resources.Load<GameObject>("Drag Child New"),
-                CDragHeadNote = Resources.Load<GameObject>("CDrag Head Note New"),
-                HoldNote = Resources.Load<GameObject>("Hold Note New"),
-                LongHoldNote = Resources.Load<GameObject>("Long Hold Note New"),
-            })
-            { }
-
-            public override GameObject GetNote(NoteType type)
-            {
-                GetNoteCallCount++;
-                LastRequestedType = type;
-                return base.GetNote(type);
-            }
-
-            public override void ReturnToPool(GameObject obj, NoteType type)
-            {
-                ReturnToPoolCallCount++;
-                base.ReturnToPool(obj, type);
-            }
-        }
-
         private IChartToScreenCoordinatesConverter _chartToScreenConverter;
-
-        private class FakeChartToScreenCoordinatesConverter : IChartToScreenCoordinatesConverter
-        {
-            public float ClickNoteSize => 1.1f;
-            public float HoldNoteSize => 2.0f;
-            public float LongHoldNoteSize => 3.0f;
-            public float DragHeadNoteSize => 4.0f;
-            public float DragChildNoteSize => 5.0f;
-            public float FlickNoteSize => 6.0f;
-            public float CDragHeadNoteSize => 7.0f;
-            public float ScreenSize => 8.0f;
-            public float AspectRatio => 16.0f / 9.0f;
-
-            public float ScreenXFromChartX(double chartX)
-            {
-                return (float)chartX * 9.0f;
-            }
-
-            public float ScreenYFromChartY(double chartY)
-            {
-                return 0.8f * (float)chartY * ScreenSize - 0.1f;
-            }
-        }
 
         [OneTimeSetUp]
         public void OneTimeSetUp()
@@ -208,8 +153,10 @@ namespace CCE.Tests.Rendering
             Assert.AreEqual(0.8f, spawnedInfo.Opacity, 1e-6f, "Note opacity should be correct.");
             Assert.AreEqual(5.4f, spawnedInfo.X, 1e-6f, "Note X position should be correct.");
             Assert.AreEqual(4.38f, spawnedInfo.Y, 1e-6f, "Note Y position should be correct.");
-            Assert.AreEqual(2.0f, spawnedInfo.NoteBodyBackground.size.y, 1e-6f, "Note body background size should be correct.");
-            Assert.AreEqual(0.8f, spawnedInfo.NoteBodyTransform.localScale.y, 1e-6f, "Note body bar frequency should be correct.");
+            Assert.AreEqual(2.0f, spawnedInfo.NoteBodyBackground.size.y, 1e-6f,
+                "Note body background size should be correct.");
+            Assert.AreEqual(0.8f, spawnedInfo.NoteBodyTransform.localScale.y, 1e-6f,
+                "Note body bar frequency should be correct.");
         }
 
         [Test]
@@ -246,9 +193,12 @@ namespace CCE.Tests.Rendering
             Assert.AreEqual(0.8f, spawnedInfo.Opacity, 1e-6f, "Note opacity should be correct.");
             Assert.AreEqual(5.4f, spawnedInfo.X, 1e-6f, "Note X position should be correct.");
             Assert.AreEqual(4.38f, spawnedInfo.Y, 1e-6f, "Note Y position should be correct.");
-            Assert.AreEqual(40.0f, spawnedInfo.NoteBodyBackgroundTop.size.y, 1e-6f, "Note body background top size should be correct.");
-            Assert.AreEqual(40.0f, spawnedInfo.NoteBodyBackgroundBottom.size.y, 1e-6f, "Note body background bottom size should be correct.");
-            Assert.AreEqual(0.8f, spawnedInfo.NoteBodyTransform.localScale.y, 1e-6f, "Note body bar frequency should be correct.");
+            Assert.AreEqual(40.0f, spawnedInfo.NoteBodyBackgroundTop.size.y, 1e-6f,
+                "Note body background top size should be correct.");
+            Assert.AreEqual(40.0f, spawnedInfo.NoteBodyBackgroundBottom.size.y, 1e-6f,
+                "Note body background bottom size should be correct.");
+            Assert.AreEqual(0.8f, spawnedInfo.NoteBodyTransform.localScale.y, 1e-6f,
+                "Note body bar frequency should be correct.");
         }
 
         [Test]
@@ -330,7 +280,8 @@ namespace CCE.Tests.Rendering
         public void UpdateTime_DragChain_StaysActiveUntilChainEnd()
         {
             var chart = new Chart();
-            var head = new Note { ID = 0, NextID = 1, Type = (int)NoteType.DragHead, Time = 2.0, ApproachTime = 1.0, PageIndex = 0 };
+            var head = new Note
+                { ID = 0, NextID = 1, Type = (int)NoteType.DragHead, Time = 2.0, ApproachTime = 1.0, PageIndex = 0 };
             var child1 = new Note { ID = 1, NextID = 2, Type = (int)NoteType.DragChild, Time = 2.5, PageIndex = 0 };
             var child2 = new Note { ID = 2, NextID = -1, Type = (int)NoteType.DragChild, Time = 3.0, PageIndex = 0 };
             chart.NoteList.Add(head);
@@ -349,7 +300,8 @@ namespace CCE.Tests.Rendering
         public void UpdateTime_CDragChain_StaysActiveUntilChainEnd()
         {
             var chart = new Chart();
-            var head = new Note { ID = 0, NextID = 1, Type = (int)NoteType.CDragHead, Time = 2.0, ApproachTime = 1.0, PageIndex = 0 };
+            var head = new Note
+                { ID = 0, NextID = 1, Type = (int)NoteType.CDragHead, Time = 2.0, ApproachTime = 1.0, PageIndex = 0 };
             var child1 = new Note { ID = 1, NextID = 2, Type = (int)NoteType.CDragChild, Time = 2.5, PageIndex = 0 };
             var child2 = new Note { ID = 2, NextID = -1, Type = (int)NoteType.CDragChild, Time = 3.0, PageIndex = 0 };
             chart.NoteList.Add(head);
@@ -415,6 +367,72 @@ namespace CCE.Tests.Rendering
             Assert.AreEqual(Color.blue.r, color.r, 1e-6f, "Red component should match");
             Assert.AreEqual(Color.blue.g, color.g, 1e-6f, "Green component should match");
             Assert.AreEqual(Color.blue.b, color.b, 1e-6f, "Blue component should match");
+        }
+
+        private class ChartObjectPoolWithTracking : ChartObjectPool
+        {
+            public int GetNoteCallCount;
+            public NoteType LastRequestedType;
+            public int ReturnToPoolCallCount;
+
+            public ChartObjectPoolWithTracking() : base(new NotePrefabs
+            {
+                ClickNote = Resources.Load<GameObject>("Click Note new"),
+                FlickNote = Resources.Load<GameObject>("Flick Note New"),
+                DragHeadNote = Resources.Load<GameObject>("Drag Head Note New"),
+                DragChildNote = Resources.Load<GameObject>("Drag Child New"),
+                CDragHeadNote = Resources.Load<GameObject>("CDrag Head Note New"),
+                HoldNote = Resources.Load<GameObject>("Hold Note New"),
+                LongHoldNote = Resources.Load<GameObject>("Long Hold Note New")
+            })
+            {
+            }
+
+            public override GameObject GetNote(NoteType type)
+            {
+                GetNoteCallCount++;
+                LastRequestedType = type;
+                return base.GetNote(type);
+            }
+
+            public override void ReturnToPool(GameObject obj, NoteType type)
+            {
+                ReturnToPoolCallCount++;
+                base.ReturnToPool(obj, type);
+            }
+        }
+
+        private class FakeChartToScreenCoordinatesConverter : IChartToScreenCoordinatesConverter
+        {
+            public float ClickNoteSize => 1.1f;
+            public float HoldNoteSize => 2.0f;
+            public float LongHoldNoteSize => 3.0f;
+            public float DragHeadNoteSize => 4.0f;
+            public float DragChildNoteSize => 5.0f;
+            public float FlickNoteSize => 6.0f;
+            public float CDragHeadNoteSize => 7.0f;
+            public float ScreenSize => 8.0f;
+            public float AspectRatio => 16.0f / 9.0f;
+
+            public float ScreenXFromChartX(double chartX)
+            {
+                return (float)chartX * 9.0f;
+            }
+
+            public float ScreenYFromChartY(double chartY)
+            {
+                return 0.8f * (float)chartY * ScreenSize - 0.1f;
+            }
+
+            public float ChartXFromScreenX(float screenX)
+            {
+                return screenX / 9.0f;
+            }
+
+            public float ChartYFromScreenY(float screenY)
+            {
+                return (screenY + 0.1f) / 0.8f / ScreenSize;
+            }
         }
     }
 }
