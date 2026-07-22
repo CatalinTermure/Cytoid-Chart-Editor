@@ -11,6 +11,7 @@ namespace CCE.Charting.Scene
     [RequireComponent(typeof(ToolSelector))]
     public class ChartSceneController : MonoBehaviour
     {
+        [SerializeField] private GameObject scanline;
         [SerializeField] private GameObject linePrefab;
         [SerializeField] private BeatDivisorController beatDivisorController;
         [SerializeField] private NotePrefabs prefabs;
@@ -31,6 +32,10 @@ namespace CCE.Charting.Scene
         {
             var playAreaRect = new Rect(-12, -6, 24, 12);
             _chartToScreenConverter = new ChartToScreenCoordinatesConverter(playAreaRect);
+
+            scanline.transform.position = new Vector3(_chartToScreenConverter.ScreenXFromChartX(0.5f),
+                _chartToScreenConverter.ScreenYFromChartY(0.5f), 0);
+            scanline.transform.localScale = new Vector3(playAreaRect.width, 1, 1);
 
             var editAreaRenderer = new EditAreaRenderer(linePrefab, _chartToScreenConverter);
             _editAreaRenderer = editAreaRenderer;
@@ -76,6 +81,32 @@ namespace CCE.Charting.Scene
             _noteSpawner.UpdateTime(time);
             _dragLineManager.Render(time);
             _playbackRenderer.Render(time);
+
+            var tick = GetTickByTime(time);
+            var currentPage = _chart.PageList[GetPageIndexByTick(tick)];
+            var pageProgress = (float)(tick - currentPage.ActualStartTick) / currentPage.PageSize;
+            scanline.transform.position = new Vector3(
+                scanline.transform.position.x,
+                _chartToScreenConverter.ScreenYFromChartY(currentPage.ScanLineDirection == 1
+                    ? pageProgress
+                    : 1.0f - pageProgress));
+        }
+
+        private int GetPageIndexByTick(int tick)
+        {
+            return _chart.PageList.FindIndex(p => p.ActualStartTick <= tick && p.EndTick >= tick);
+        }
+
+        private int GetTempoIndexByTime(double time)
+        {
+            return _chart.TempoList.FindLastIndex(t => t.Time <= time);
+        }
+
+        private int GetTickByTime(double time)
+        {
+            var currentTempo = _chart.TempoList[GetTempoIndexByTime(time)];
+            return currentTempo.Tick + (int)((time - currentTempo.Time) * 1000000 /
+                currentTempo.Value * _chart.TimeBase);
         }
     }
 }
