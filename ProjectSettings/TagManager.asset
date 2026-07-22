@@ -53,6 +53,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
   - name: Background
     uniqueID: 3166826765
     locked: 0
@@ -64,9 +67,6 @@ TagManager:
     locked: 0
   - name: Drag Line
     uniqueID: 1613375901
-    locked: 0
-  - name: Default
-    uniqueID: 0
     locked: 0
   - name: Connectors
     uniqueID: 1701325987
