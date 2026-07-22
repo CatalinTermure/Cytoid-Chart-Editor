@@ -3920,9 +3920,9 @@ RectTransform:
   - {fileID: 2387732458208724185}
   - {fileID: 2387732458050073778}
   - {fileID: 2387732459663378813}
+  - {fileID: 2387732458741597608}
   - {fileID: 2387732458785225483}
   - {fileID: 2387732458529914601}
-  - {fileID: 2387732458741597608}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4248,9 +4248,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: PlayPause
+      - m_Target: {fileID: 2387732458564573626}
+        m_TargetAssemblyTypeName: CCE.Charting.Scene.ChartSceneController, Charting.Scene
+        m_MethodName: OnPlayPauseClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

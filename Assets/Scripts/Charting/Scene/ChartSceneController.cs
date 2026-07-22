@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using CCE.Audio;
 using CCE.Data;
@@ -58,13 +59,21 @@ namespace CCE.Charting.Scene
         private void Start()
         {
             _editAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
-            _audioManager.Play();
+            _audioManager.Time = Math.Max(0, -_chart.MusicOffset);
         }
 
         private void Update()
         {
             if (Pointer.current.press.wasPressedThisFrame) OnTap();
             OnTimelineChanged(CurrentTime);
+        }
+
+        public void OnPlayPauseClick()
+        {
+            if (_audioManager.IsPlaying)
+                _audioManager.Pause();
+            else
+                _audioManager.Play();
         }
 
         private void OnTap()
