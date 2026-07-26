@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using CCE.Audio;
 using CCE.Data;
@@ -6,6 +5,7 @@ using CCE.Rendering;
 using CCE.Rendering.Notes;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace CCE.Charting.Scene
 {
@@ -18,6 +18,7 @@ namespace CCE.Charting.Scene
         [SerializeField] private NotePrefabs prefabs;
         [SerializeField] private Mesh quadMesh;
         [SerializeField] private Material dragLineMaterial;
+        [SerializeField] private Slider timelineSlider;
         private readonly List<IChartChangedListener> _chartChangedListeners = new();
         private IAudioManager _audioManager;
         private Chart _chart;
@@ -27,7 +28,19 @@ namespace CCE.Charting.Scene
         private ILevelRenderer _editModeRenderer;
         private NoteSpawner _noteSpawner;
         private ILevelRenderer _playbackRenderer;
-        private double CurrentTime => _audioManager.Time + _chart.MusicOffset;
+
+        /// <summary>
+        ///     The current time in the chart, accounting for offset.
+        /// </summary>
+        private double CurrentTime
+        {
+            get => _audioManager.Time + _chart.MusicOffset;
+            set
+            {
+                if (value < _chart.MusicOffset) value = _chart.MusicOffset;
+                _audioManager.Time = value - _chart.MusicOffset;
+            }
+        }
 
         private void Awake()
         {
@@ -59,13 +72,13 @@ namespace CCE.Charting.Scene
         private void Start()
         {
             _editAreaRenderer.VerticalLineCount = EditorConfigProvider.Config.VerticalDivisors;
-            _audioManager.Time = Math.Max(0, -_chart.MusicOffset);
+            _audioManager.Time = 0;
         }
 
         private void Update()
         {
             if (Pointer.current.press.wasPressedThisFrame) OnTap();
-            OnTimelineChanged(CurrentTime);
+            OnTimeChanged(CurrentTime);
         }
 
         public void OnPlayPauseClick()
@@ -74,6 +87,12 @@ namespace CCE.Charting.Scene
                 _audioManager.Pause();
             else
                 _audioManager.Play();
+        }
+
+        public void OnTimelineValueChanged(float value)
+        {
+            var time = Mathf.Clamp01(value) * _audioManager.MaxTime;
+            CurrentTime = _audioManager.IsPlaying ? time : SnapTimeToPage(time);
         }
 
         private void OnTap()
@@ -85,7 +104,7 @@ namespace CCE.Charting.Scene
                 Debug.Log($"Mouse Position: {worldPosition}");
         }
 
-        private void OnTimelineChanged(double time)
+        private void OnTimeChanged(double time)
         {
             _noteSpawner.UpdateTime(time);
             _dragLineManager.Render(time);
@@ -99,10 +118,14 @@ namespace CCE.Charting.Scene
                 _chartToScreenConverter.ScreenYFromChartY(currentPage.ScanLineDirection == 1
                     ? pageProgress
                     : 1.0f - pageProgress));
+
+            timelineSlider.SetValueWithoutNotify((float)(time / _audioManager.MaxTime));
         }
 
         private int GetPageIndexByTick(int tick)
         {
+            if (tick < 0) return 0;
+            if (tick >= _chart.PageList[^1].EndTick) return _chart.PageList.Count - 1;
             return _chart.PageList.FindIndex(p => p.ActualStartTick <= tick && p.EndTick >= tick);
         }
 
@@ -116,6 +139,12 @@ namespace CCE.Charting.Scene
             var currentTempo = _chart.TempoList[GetTempoIndexByTime(time)];
             return currentTempo.Tick + (int)((time - currentTempo.Time) * 1000000 /
                 currentTempo.Value * _chart.TimeBase);
+        }
+
+        private double SnapTimeToPage(double time)
+        {
+            var pageIndex = GetPageIndexByTick(GetTickByTime(time));
+            return _chart.PageList[pageIndex].ActualStartTime;
         }
     }
 }
