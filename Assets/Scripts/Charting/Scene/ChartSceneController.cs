@@ -92,7 +92,7 @@ namespace CCE.Charting.Scene
         public void OnTimelineValueChanged(float value)
         {
             var time = Mathf.Clamp01(value) * _audioManager.MaxTime;
-            CurrentTime = _audioManager.IsPlaying ? time : SnapTimeToPage(time);
+            CurrentTime = _audioManager.IsPlaying ? time : _chart.SnapTimeToPage(time);
         }
 
         private void OnTap()
@@ -110,8 +110,8 @@ namespace CCE.Charting.Scene
             _dragLineManager.Render(time);
             _playbackRenderer.Render(time);
 
-            var tick = GetTickByTime(time);
-            var currentPage = _chart.PageList[GetPageIndexByTick(tick)];
+            var tick = _chart.GetTickByTime(time);
+            var currentPage = _chart.PageList[_chart.GetPageIndexByTick(tick)];
             var pageProgress = (float)(tick - currentPage.ActualStartTick) / currentPage.PageSize;
             scanline.transform.position = new Vector3(
                 scanline.transform.position.x,
@@ -120,31 +120,6 @@ namespace CCE.Charting.Scene
                     : 1.0f - pageProgress));
 
             timelineSlider.SetValueWithoutNotify((float)(time / _audioManager.MaxTime));
-        }
-
-        private int GetPageIndexByTick(int tick)
-        {
-            if (tick < 0) return 0;
-            if (tick >= _chart.PageList[^1].EndTick) return _chart.PageList.Count - 1;
-            return _chart.PageList.FindIndex(p => p.ActualStartTick <= tick && p.EndTick >= tick);
-        }
-
-        private int GetTempoIndexByTime(double time)
-        {
-            return _chart.TempoList.FindLastIndex(t => t.Time <= time);
-        }
-
-        private int GetTickByTime(double time)
-        {
-            var currentTempo = _chart.TempoList[GetTempoIndexByTime(time)];
-            return currentTempo.Tick + (int)((time - currentTempo.Time) * 1000000 /
-                currentTempo.Value * _chart.TimeBase);
-        }
-
-        private double SnapTimeToPage(double time)
-        {
-            var pageIndex = GetPageIndexByTick(GetTickByTime(time));
-            return _chart.PageList[pageIndex].ActualStartTime;
         }
     }
 }
