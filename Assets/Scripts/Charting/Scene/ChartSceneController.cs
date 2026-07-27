@@ -99,11 +99,19 @@ namespace CCE.Charting.Scene
         public void OnPreviousPageButtonClick()
         {
             var currentPageIndex = _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
-            var pageIndex = _audioManager.IsPlaying
-                ? currentPageIndex
-                : Math.Clamp(currentPageIndex - 1, 0, _chart.PageList.Count - 1);
+            var previousPageIndex = Math.Clamp(currentPageIndex - 1, 0, _chart.PageList.Count - 1);
 
-            CurrentTime = _chart.PageList[pageIndex].ActualStartTime;
+            // During playback, go to 1/8th of a page before the start of the current page
+            if (_audioManager.IsPlaying)
+            {
+                var playbackOffsetTime =
+                    (_chart.PageList[previousPageIndex].EndTime - _chart.PageList[previousPageIndex].StartTime) / 8;
+                CurrentTime = _chart.PageList[currentPageIndex].ActualStartTime - playbackOffsetTime;
+            }
+            else
+            {
+                CurrentTime = _chart.PageList[previousPageIndex].ActualStartTime;
+            }
         }
 
         public void OnNextPageButtonClick()
