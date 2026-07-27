@@ -43,6 +43,9 @@ namespace CCE.Charting.Scene
             }
         }
 
+        private int CurrentPageIndex => _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
+        private Page CurrentPage => _chart.PageList[CurrentPageIndex];
+
         private void Awake()
         {
             var playAreaRect = new Rect(-12, -6, 24, 12);
@@ -85,9 +88,14 @@ namespace CCE.Charting.Scene
         public void OnPlayPauseClick()
         {
             if (_audioManager.IsPlaying)
+            {
                 _audioManager.Pause();
+                CurrentTime = CurrentPage.ActualStartTime;
+            }
             else
+            {
                 _audioManager.Play();
+            }
         }
 
         public void OnTimelineValueChanged(float value)
@@ -98,7 +106,7 @@ namespace CCE.Charting.Scene
 
         public void OnPreviousPageButtonClick()
         {
-            var currentPageIndex = _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
+            var currentPageIndex = CurrentPageIndex;
             var previousPageIndex = Math.Clamp(currentPageIndex - 1, 0, _chart.PageList.Count - 1);
 
             // During playback, go to 1/8th of a page before the start of the current page
@@ -116,7 +124,7 @@ namespace CCE.Charting.Scene
 
         public void OnNextPageButtonClick()
         {
-            var currentPageIndex = _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
+            var currentPageIndex = CurrentPageIndex;
             var pageIndex = Math.Clamp(currentPageIndex + 1, 0, _chart.PageList.Count - 1);
 
             CurrentTime = _chart.PageList[pageIndex].ActualStartTime;
