@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using CCE.Audio;
 using CCE.Data;
@@ -93,6 +94,24 @@ namespace CCE.Charting.Scene
         {
             var time = Mathf.Clamp01(value) * _audioManager.MaxTime;
             CurrentTime = _audioManager.IsPlaying ? time : _chart.SnapTimeToPage(time);
+        }
+
+        public void OnPreviousPageButtonClick()
+        {
+            var currentPageIndex = _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
+            var pageIndex = _audioManager.IsPlaying
+                ? currentPageIndex
+                : Math.Clamp(currentPageIndex - 1, 0, _chart.PageList.Count - 1);
+
+            CurrentTime = _chart.PageList[pageIndex].ActualStartTime;
+        }
+
+        public void OnNextPageButtonClick()
+        {
+            var currentPageIndex = _chart.GetPageIndexByTick(_chart.GetTickByTime(CurrentTime));
+            var pageIndex = Math.Clamp(currentPageIndex + 1, 0, _chart.PageList.Count - 1);
+
+            CurrentTime = _chart.PageList[pageIndex].ActualStartTime;
         }
 
         private void OnTap()

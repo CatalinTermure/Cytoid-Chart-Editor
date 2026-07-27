@@ -1830,9 +1830,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: GoToNextPage
+      - m_Target: {fileID: 2387732458564573626}
+        m_TargetAssemblyTypeName: CCE.Charting.Scene.ChartSceneController, Charting.Scene
+        m_MethodName: OnNextPageButtonClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7433,9 +7433,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: GoToPreviousPage
+      - m_Target: {fileID: 2387732458564573626}
+        m_TargetAssemblyTypeName: CCE.Charting.Scene.ChartSceneController, Charting.Scene
+        m_MethodName: OnPreviousPageButtonClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
