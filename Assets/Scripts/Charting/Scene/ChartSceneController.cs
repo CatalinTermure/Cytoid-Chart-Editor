@@ -6,6 +6,7 @@ using CCE.Rendering;
 using CCE.Rendering.Notes;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace CCE.Charting.Scene
@@ -48,6 +49,14 @@ namespace CCE.Charting.Scene
 
         private void Awake()
         {
+#if UNITY_EDITOR
+            if (CurrentChartProvider.CurrentChart == null)
+            {
+                SceneManager.LoadScene("LevelSelectScene");
+                return;
+            }
+#endif
+
             var playAreaRect = new Rect(-12, -6, 24, 12);
             _chartToScreenConverter = new ChartToScreenCoordinatesConverter(playAreaRect);
 
