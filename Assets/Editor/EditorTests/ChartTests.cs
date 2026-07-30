@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using CCE.Data;
 using NUnit.Framework;
 
@@ -127,6 +127,27 @@ namespace CCE.EditorTests
         public void SnapTimeToPage_PageBoundary_CorrectTime()
         {
             Assert.AreEqual(5, _testChart.SnapTimeToPage(5));
+        }
+
+        [Test]
+        public void AudioTimeFromChartTime_ZeroOffset_ReturnsSameTime()
+        {
+            var chart = new Chart { MusicOffset = 0.0 };
+            Assert.AreEqual(3.5, chart.AudioTimeFromChartTime(3.5));
+        }
+
+        [Test]
+        public void AudioTimeFromChartTime_PositiveOffset_ReturnsSubtractedTime()
+        {
+            var chart = new Chart { MusicOffset = 1.5 };
+            Assert.AreEqual(2.0, chart.AudioTimeFromChartTime(3.5));
+        }
+
+        [Test]
+        public void AudioTimeFromChartTime_NegativeOffset_ReturnsAddedTime()
+        {
+            var chart = new Chart { MusicOffset = -1.0 };
+            Assert.AreEqual(4.5, chart.AudioTimeFromChartTime(3.5));
         }
     }
 }

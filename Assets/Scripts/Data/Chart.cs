@@ -98,6 +98,11 @@ namespace CCE.Data
             return PageList[pageIndex].ActualStartTime;
         }
 
+        public double AudioTimeFromChartTime(double chartTime)
+        {
+            return chartTime - MusicOffset;
+        }
+
         public bool ShouldSerializeSize()
         {
             return Math.Abs(Size - 1.0) > 0.001;
