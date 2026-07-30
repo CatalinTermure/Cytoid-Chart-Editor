@@ -72,16 +72,15 @@ namespace CCE.Data
 
         [JsonProperty("vertical_margin")] public int? VerticalMargin;
 
+        /// <summary>
+        ///     Gets the index of the page that contains the given tick. If the tick is on the boundary between two pages, the
+        ///     index of the second page is returned.
+        /// </summary>
         public int GetPageIndexByTick(int tick)
         {
             if (tick < 0) return 0;
             if (tick >= PageList[^1].EndTick) return PageList.Count - 1;
             return PageList.FindLastIndex(p => p.ActualStartTick <= tick && p.EndTick >= tick);
-        }
-
-        private int GetTempoIndexByTime(double time)
-        {
-            return TempoList.FindLastIndex(t => t.Time <= time);
         }
 
         public int GetTickByTime(double time)
@@ -117,6 +116,17 @@ namespace CCE.Data
         public bool ShouldSerializeFillColors()
         {
             return !FillColors.TrueForAll(string.IsNullOrEmpty);
+        }
+
+        /// <summary>
+        ///     Gets the index of the tempo that contains the given time. If the time is on the boundary between two tempos,
+        ///     the index of the second tempo is returned.
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        private int GetTempoIndexByTime(double time)
+        {
+            return TempoList.FindLastIndex(t => t.Time <= time);
         }
     }
 }

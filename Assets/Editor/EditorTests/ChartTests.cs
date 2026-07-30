@@ -46,6 +46,12 @@ namespace CCE.EditorTests
         }
 
         [Test]
+        public void GetPageIndexByTick_PageBoundaryTick_ReturnsSecondPage()
+        {
+            Assert.AreEqual(1, _testChart.GetPageIndexByTick(100));
+        }
+
+        [Test]
         public void GetPageIndexByTick_TickInFirstPage_ReturnsFirstPage()
         {
             Assert.AreEqual(0, _testChart.GetPageIndexByTick(0));
