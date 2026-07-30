@@ -30,6 +30,8 @@ EditorBuildSettings:
     path: Assets/Scenes/StoryboardScene.unity
     guid: 49b32d5f656f19948ad5be3c0593dac0
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f,
+      type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: 5c0ffc3708324f04e8e06c875dd6371c,
       type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 7c7e25418943ed94ca84281e2ff54acb,
