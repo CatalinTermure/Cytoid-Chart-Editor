@@ -94,6 +94,12 @@ namespace CCE.EditorTests
         }
 
         [Test]
+        public void GetTickByTime_FloatingPointError_CorrectTick()
+        {
+            Assert.AreEqual(300, _testChart.GetTickByTime(4.999));
+        }
+
+        [Test]
         public void SnapTimeToPage_NegativeTime_FirstPage()
         {
             Assert.AreEqual(0, _testChart.SnapTimeToPage(-1));

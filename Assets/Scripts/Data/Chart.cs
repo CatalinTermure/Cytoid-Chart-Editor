@@ -88,7 +88,7 @@ namespace CCE.Data
             if (time < 0) return 0;
             if (time >= PageList[^1].EndTime) return PageList[^1].EndTick;
             var currentTempo = TempoList[GetTempoIndexByTime(time)];
-            return currentTempo.Tick + (int)((time - currentTempo.Time) * 1000000 /
+            return currentTempo.Tick + (int)Math.Round((time - currentTempo.Time) * 1000000 /
                 currentTempo.Value * TimeBase);
         }
 
