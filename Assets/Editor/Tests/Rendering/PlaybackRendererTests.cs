@@ -964,14 +964,17 @@ namespace CCE.Tests.Rendering
                 _longHoldNoteInfos[0].StartTime = 1.0;
                 _longHoldNoteInfos[0].Opacity = 1.0f;
                 _longHoldNoteInfos[0].Size = 1.0f;
+                _longHoldNoteInfos[0].Y = 2.0f;
                 _longHoldNoteInfos[1].IntroTime = 0.0;
                 _longHoldNoteInfos[1].StartTime = 2.0;
                 _longHoldNoteInfos[1].Opacity = 0.5f;
                 _longHoldNoteInfos[1].Size = 0.5f;
+                _longHoldNoteInfos[1].Y = 0.0f;
                 _longHoldNoteInfos[2].IntroTime = 0.0;
                 _longHoldNoteInfos[2].StartTime = 3.0;
                 _longHoldNoteInfos[2].Opacity = 1.0f;
                 _longHoldNoteInfos[2].Size = 0.5f;
+                _longHoldNoteInfos[2].Y = -1.0f;
 
                 playbackRenderer.Render(1.0);
 
@@ -987,6 +990,22 @@ namespace CCE.Tests.Rendering
                     "Note 2 body background top opacity should be correct");
                 Assert.AreEqual(0.66f, _longHoldNoteInfos[2].NoteBodyBackgroundBottom.color.a, 0.01f,
                     "Note 2 body background bottom opacity should be correct");
+                Assert.AreEqual(1.0f, _longHoldNoteInfos[0].NoteBodyBackgroundTop.size.x, 0.01f,
+                    "Note 0 body background top X size should be correct");
+                Assert.AreEqual(1.0f, _longHoldNoteInfos[0].NoteBodyBackgroundBottom.size.x, 0.01f,
+                    "Note 0 body background bottom X size should be correct");
+                Assert.AreEqual(2.0f, _longHoldNoteInfos[0].NoteBodyBackgroundTop.size.y, 0.01f,
+                    "Note 0 body background top Y size should be correct");
+                Assert.AreEqual(6.0f, _longHoldNoteInfos[0].NoteBodyBackgroundBottom.size.y, 0.01f,
+                    "Note 0 body background bottom Y size should be correct");
+                Assert.AreEqual(4.0f, _longHoldNoteInfos[1].NoteBodyBackgroundTop.size.y, 0.01f,
+                    "Note 1 body background top Y size should be correct");
+                Assert.AreEqual(4.0f, _longHoldNoteInfos[1].NoteBodyBackgroundBottom.size.y, 0.01f,
+                    "Note 1 body background bottom Y size should be correct");
+                Assert.AreEqual(5.0f, _longHoldNoteInfos[2].NoteBodyBackgroundTop.size.y, 0.01f,
+                    "Note 2 body background top Y size should be correct");
+                Assert.AreEqual(3.0f, _longHoldNoteInfos[2].NoteBodyBackgroundBottom.size.y, 0.01f,
+                    "Note 2 body background bottom Y size should be correct");
             }
 
             [Test]

@@ -69,6 +69,8 @@ namespace CCE.Rendering
                 float scalingFactor = longHoldNoteInfo.NoteBodyTransform.localScale.y;
                 longHoldNoteInfo.NoteCompletedBodyTop.size = new Vector2(1.0f, (_longHoldVisibleSize / 2 - longHoldNoteInfo.Y) * completionPercentage / scalingFactor);
                 longHoldNoteInfo.NoteCompletedBodyBottom.size = new Vector2(1.0f, (_longHoldVisibleSize / 2 + longHoldNoteInfo.Y) * completionPercentage / scalingFactor);
+                longHoldNoteInfo.NoteBodyBackgroundTop.size = new Vector2(1.0f, (_longHoldVisibleSize / 2 - longHoldNoteInfo.Y) / scalingFactor);
+                longHoldNoteInfo.NoteBodyBackgroundBottom.size = new Vector2(1.0f, (_longHoldVisibleSize / 2 + longHoldNoteInfo.Y) / scalingFactor);
                 longHoldNoteInfo.NoteBodyTransform.localScale = new Vector2(approachPercentage * 0.6f, scalingFactor / longHoldNoteInfo.Size) / (0.4f + approachPercentage * 0.6f);
             }
 
