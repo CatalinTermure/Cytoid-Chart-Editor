@@ -4,6 +4,8 @@ using CCE.Audio;
 using CCE.Data;
 using CCE.Rendering;
 using CCE.Rendering.Notes;
+using CCE.Utils;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -21,6 +23,8 @@ namespace CCE.Charting.Scene
         [SerializeField] private Mesh quadMesh;
         [SerializeField] private Material dragLineMaterial;
         [SerializeField] private Slider timelineSlider;
+        [SerializeField] private TMP_Text timeText;
+        [SerializeField] private TMP_Text pageText;
         private readonly List<IChartChangedListener> _chartChangedListeners = new();
         private IAudioManager _audioManager;
         private Chart _chart;
@@ -154,6 +158,8 @@ namespace CCE.Charting.Scene
                     : 1.0f - pageProgress));
 
             timelineSlider.SetValueWithoutNotify((float)(timeTracker.CurrentTime / timeTracker.MaxTime));
+            pageText.text = (timeTracker.CurrentPageIndex + 1).ToString();
+            timeText.text = TimestampParser.Serialize(_audioManager.Time);
         }
     }
 }
