@@ -556,7 +556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b58d420b9cdf67a41bed9c1069128f93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Storyboard::CCE.Storyboard.StoryboardSceneController
-  _notePrefabs:
+  notePrefabs:
     ClickNote: {fileID: 3318615403950730174, guid: 0dd82537b7370064e952f42af8f9c426,
       type: 3}
     HoldNote: {fileID: 8228104545510126005, guid: c1205474cc476d24aaa4fe008b170877,
@@ -571,11 +571,14 @@ MonoBehaviour:
       type: 3}
     CDragHeadNote: {fileID: 4340750657196764792, guid: 85720214b85a7034caddd1f6a72a2a0e,
       type: 3}
-  _quadMesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
-  _dragLineMaterial: {fileID: 2100000, guid: eb1dc9f83629caf45b393932ae68bd28, type: 2}
-  _scanlinePrefab: {fileID: 6227396154300257298, guid: 4cbef52a7e8e2be42a26127333c25f60,
+  quadMesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+  dragLineMaterial: {fileID: 2100000, guid: eb1dc9f83629caf45b393932ae68bd28, type: 2}
+  scanlinePrefab: {fileID: 6227396154300257298, guid: 4cbef52a7e8e2be42a26127333c25f60,
     type: 3}
-  _timeSlider: {fileID: 6738602130519697972}
+  timeSlider: {fileID: 6738602130519697972}
+  triangleMesh: {fileID: -2432090755550338912, guid: 667bbc2fbab120944b13dfafaea35ca0,
+    type: 3}
+  triangleMaterial: {fileID: 2100000, guid: 822afd61f371c8e46b1d3dc44eadb9e2, type: 2}
 --- !u!1 &1404435730
 GameObject:
   m_ObjectHideFlags: 0

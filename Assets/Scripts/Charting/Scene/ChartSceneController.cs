@@ -25,6 +25,8 @@ namespace CCE.Charting.Scene
         [SerializeField] private Slider timelineSlider;
         [SerializeField] private TMP_Text timeText;
         [SerializeField] private TMP_Text pageText;
+        [SerializeField] private Mesh triangleMesh;
+        [SerializeField] private Material triangleMaterial;
         private readonly List<IChartChangedListener> _chartChangedListeners = new();
         private IAudioManager _audioManager;
         private Chart _chart;
@@ -32,8 +34,10 @@ namespace CCE.Charting.Scene
         private DragLineManager _dragLineManager;
         private IEditAreaRenderer _editAreaRenderer;
         private ILevelRenderer _editModeRenderer;
+        private HoldTriangleManager _holdTriangleManager;
         private NoteSpawner _noteSpawner;
         private ILevelRenderer _playbackRenderer;
+        private ScanlineRenderer _scanlineRenderer;
         private IChartTimeTracker _timeTracker;
 
         private void Awake()
@@ -49,10 +53,6 @@ namespace CCE.Charting.Scene
             var playAreaRect = new Rect(-12, -6, 24, 12);
             _chartToScreenConverter = new ChartToScreenCoordinatesConverter(playAreaRect);
 
-            scanline.transform.position = new Vector3(_chartToScreenConverter.ScreenXFromChartX(0.5f),
-                _chartToScreenConverter.ScreenYFromChartY(0.5f), 0);
-            scanline.transform.localScale = new Vector3(playAreaRect.width, 1, 1);
-
             var editAreaRenderer = new EditAreaRenderer(linePrefab, _chartToScreenConverter);
             _editAreaRenderer = editAreaRenderer;
             beatDivisorController.AddListener(editAreaRenderer);
@@ -66,6 +66,9 @@ namespace CCE.Charting.Scene
             _noteSpawner = new NoteSpawner(chartObjectPool, CurrentChartProvider.CurrentChart,
                 _chartToScreenConverter);
             _dragLineManager = new DragLineManager(quadMesh, dragLineMaterial, _noteSpawner, _chartToScreenConverter);
+            _scanlineRenderer = new ScanlineRenderer(scanline, _chartToScreenConverter);
+            _holdTriangleManager = new HoldTriangleManager(triangleMesh, triangleMaterial, _noteSpawner,
+                _chartToScreenConverter, _scanlineRenderer);
             _playbackRenderer = new PlaybackRenderer(_noteSpawner, _chartToScreenConverter);
 
             _audioManager = AudioManagerProvider.AudioManager;
@@ -151,11 +154,10 @@ namespace CCE.Charting.Scene
 
             var currentPage = timeTracker.CurrentPage;
             var pageProgress = (float)(timeTracker.CurrentTick - currentPage.ActualStartTick) / currentPage.PageSize;
-            scanline.transform.position = new Vector3(
-                scanline.transform.position.x,
-                _chartToScreenConverter.ScreenYFromChartY(currentPage.ScanLineDirection == 1
-                    ? pageProgress
-                    : 1.0f - pageProgress));
+            _scanlineRenderer.UpdateY(_chartToScreenConverter.ScreenYFromChartY(currentPage.ScanLineDirection == 1
+                ? pageProgress
+                : 1.0f - pageProgress));
+            _holdTriangleManager.Render(_timeTracker.CurrentTime);
 
             timelineSlider.SetValueWithoutNotify((float)(timeTracker.CurrentTime / timeTracker.MaxTime));
             pageText.text = (timeTracker.CurrentPageIndex + 1).ToString();

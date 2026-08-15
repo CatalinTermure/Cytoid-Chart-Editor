@@ -2,7 +2,7 @@
 using CCE.Audio;
 using CCE.Data;
 
-namespace CCE.Charting.Scene
+namespace CCE.Charting
 {
     public class TimeTracker : IChartTimeTracker
     {
