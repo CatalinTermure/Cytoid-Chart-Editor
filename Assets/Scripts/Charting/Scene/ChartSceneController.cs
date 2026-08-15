@@ -153,7 +153,7 @@ namespace CCE.Charting.Scene
             _playbackRenderer.Render(timeTracker.CurrentTime);
 
             var currentPage = timeTracker.CurrentPage;
-            var pageProgress = (float)(timeTracker.CurrentTick - currentPage.ActualStartTick) / currentPage.PageSize;
+            var pageProgress = (float)(timeTracker.CurrentTick - currentPage.StartTick) / currentPage.PageSize;
             _scanlineRenderer.UpdateY(_chartToScreenConverter.ScreenYFromChartY(currentPage.ScanLineDirection == 1
                 ? pageProgress
                 : 1.0f - pageProgress));

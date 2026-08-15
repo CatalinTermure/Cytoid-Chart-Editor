@@ -91,7 +91,7 @@ namespace CCE.Storyboard
             _dragLineManager4X3.Render(time);
 
             var currentPage = _timeTracker.CurrentPage;
-            var pageProgress = (float)(_timeTracker.CurrentTick - currentPage.ActualStartTick) / currentPage.PageSize;
+            var pageProgress = (float)(_timeTracker.CurrentTick - currentPage.StartTick) / currentPage.PageSize;
             _scanlineRenderer16X9.UpdateY(_chartToScreenCoordinatesConverter16X9.ScreenYFromChartY(
                 currentPage.ScanLineDirection == 1
                     ? pageProgress

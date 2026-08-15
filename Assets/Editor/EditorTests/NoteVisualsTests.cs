@@ -180,5 +180,101 @@ namespace CCE.EditorTests
             var note3 = chart2.NoteList[0];
             Assert.AreEqual(Color.white, note3.ActualRingColor, "Missing Chart RingColor should fallback to White.");
         }
+
+        [Test]
+        public void CalculatesVisuals_OverlappingPage_Upward_CalculatesYFromStartTick()
+        {
+            var chart = new Chart
+            {
+                TimeBase = 480,
+                TempoList = new List<Tempo>
+                {
+                    new() { Tick = 0, Value = Tempo.ComputeValueFromBpm(120) }
+                },
+                PageList = new List<Page>
+                {
+                    new() { StartTick = 0, EndTick = 240, ScanLineDirection = 1 },
+                    new() { StartTick = 120, EndTick = 360, ScanLineDirection = 1 }
+                },
+                NoteList = new List<Note>
+                {
+                    new() { PageIndex = 1, Tick = 120, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 240, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 360, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 }
+                }
+            };
+
+            _ = new NoteTimingCalculator(chart);
+            _ = new NoteVisualsCalculator(chart);
+
+            Assert.AreEqual(240, chart.PageList[1].ActualStartTick, "Page 1 ActualStartTick should be 240 from previous page EndTick.");
+            Assert.AreEqual(0.0, chart.NoteList[0].Y, 0.0001, "Note at StartTick should have Y = 0.0.");
+            Assert.AreEqual(0.5, chart.NoteList[1].Y, 0.0001, "Note at middle of page should have Y = 0.5.");
+            Assert.AreEqual(1.0, chart.NoteList[2].Y, 0.0001, "Note at EndTick should have Y = 1.0.");
+        }
+
+        [Test]
+        public void CalculatesVisuals_OverlappingPage_Downward_CalculatesYFromStartTick()
+        {
+            var chart = new Chart
+            {
+                TimeBase = 480,
+                TempoList = new List<Tempo>
+                {
+                    new() { Tick = 0, Value = Tempo.ComputeValueFromBpm(120) }
+                },
+                PageList = new List<Page>
+                {
+                    new() { StartTick = 0, EndTick = 240, ScanLineDirection = 1 },
+                    new() { StartTick = 120, EndTick = 360, ScanLineDirection = -1 }
+                },
+                NoteList = new List<Note>
+                {
+                    new() { PageIndex = 1, Tick = 120, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 240, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 360, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 }
+                }
+            };
+
+            _ = new NoteTimingCalculator(chart);
+            _ = new NoteVisualsCalculator(chart);
+
+            Assert.AreEqual(240, chart.PageList[1].ActualStartTick, "Page 1 ActualStartTick should be 240 from previous page EndTick.");
+            Assert.AreEqual(1.0, chart.NoteList[0].Y, 0.0001, "Downward note at StartTick should have Y = 1.0.");
+            Assert.AreEqual(0.5, chart.NoteList[1].Y, 0.0001, "Downward note at middle of page should have Y = 0.5.");
+            Assert.AreEqual(0.0, chart.NoteList[2].Y, 0.0001, "Downward note at EndTick should have Y = 0.0.");
+        }
+
+        [Test]
+        public void CalculatesVisuals_PageWithGap_CalculatesYFromStartTick()
+        {
+            var chart = new Chart
+            {
+                TimeBase = 480,
+                TempoList = new List<Tempo>
+                {
+                    new() { Tick = 0, Value = Tempo.ComputeValueFromBpm(120) }
+                },
+                PageList = new List<Page>
+                {
+                    new() { StartTick = 0, EndTick = 100, ScanLineDirection = 1 },
+                    new() { StartTick = 200, EndTick = 400, ScanLineDirection = 1 }
+                },
+                NoteList = new List<Note>
+                {
+                    new() { PageIndex = 1, Tick = 200, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 300, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 },
+                    new() { PageIndex = 1, Tick = 400, Type = (int)NoteType.Click, ApproachRate = 1.0, Opacity = 1, Size = 1 }
+                }
+            };
+
+            _ = new NoteTimingCalculator(chart);
+            _ = new NoteVisualsCalculator(chart);
+
+            Assert.AreEqual(100, chart.PageList[1].ActualStartTick, "Page 1 ActualStartTick should be 100 from previous page EndTick.");
+            Assert.AreEqual(0.0, chart.NoteList[0].Y, 0.0001, "Note at StartTick should have Y = 0.0.");
+            Assert.AreEqual(0.5, chart.NoteList[1].Y, 0.0001, "Note at middle of page should have Y = 0.5.");
+            Assert.AreEqual(1.0, chart.NoteList[2].Y, 0.0001, "Note at EndTick should have Y = 1.0.");
+        }
     }
 }
