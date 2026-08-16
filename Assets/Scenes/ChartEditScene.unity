@@ -3964,6 +3964,8 @@ MonoBehaviour:
   triangleMesh: {fileID: -2432090755550338912, guid: 667bbc2fbab120944b13dfafaea35ca0,
     type: 3}
   triangleMaterial: {fileID: 2100000, guid: 822afd61f371c8e46b1d3dc44eadb9e2, type: 2}
+  holdCompletionRingMaterial: {fileID: 2100000, guid: 19eb5a19c87010a4aaf3de702b4f40f6,
+    type: 2}
 --- !u!114 &2387732458564573627
 MonoBehaviour:
   m_ObjectHideFlags: 0

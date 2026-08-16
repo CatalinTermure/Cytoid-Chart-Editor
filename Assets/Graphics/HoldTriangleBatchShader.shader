@@ -3,8 +3,6 @@ Shader "Cytoid/HoldTriangleBatch"
     Properties
     {
         _BaseMap ("Texture", 2D) = "white" {}
-        _Color ("Default Color", Color) = (1, 1, 1, 0.4)
-        _Tiling ("Default Tiling", Vector) = (0.5, 0.5, 0, 0)
     }
     SubShader
     {
@@ -45,8 +43,6 @@ Shader "Cytoid/HoldTriangleBatch"
 
             uniform sampler2D _BaseMap;
             uniform float4 _BaseMap_ST;
-            uniform fixed4 _BaseColor;
-            uniform float4 _Tiling;
 
             v2f vert(appdata v) {
                 v2f o;
@@ -67,12 +63,7 @@ Shader "Cytoid/HoldTriangleBatch"
                 fixed4 instanceColor = UNITY_ACCESS_INSTANCED_PROP(PerInstanceProps, _Color);
                 float4 instanceTiling = UNITY_ACCESS_INSTANCED_PROP(PerInstanceProps, _TilingProps);
 
-                // Fallback to shader property defaults if instance values are zero
-                if (instanceColor.r == 0 && instanceColor.g == 0 && instanceColor.b == 0 && instanceColor.a == 0) {
-                    instanceColor = _BaseColor;
-                }
-
-                float2 tiling = (instanceTiling.x != 0.0 || instanceTiling.y != 0.0) ? instanceTiling.xy : _Tiling.xy;
+                float2 tiling = instanceTiling.xy;
                 float2 offset = instanceTiling.zw;
 
                 float2 uv = i.worldPos * tiling + offset;

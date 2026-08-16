@@ -18,6 +18,7 @@ namespace CCE.Storyboard
         [SerializeField] private Slider timeSlider;
         [SerializeField] private Mesh triangleMesh;
         [SerializeField] private Material triangleMaterial;
+        [SerializeField] private Material holdCompletionRingMaterial;
 
         private IAudioManager _audioManager;
         private Chart _chart;
@@ -27,6 +28,8 @@ namespace CCE.Storyboard
         private IChartToScreenCoordinatesConverter _chartToScreenCoordinatesConverter4X3;
         private DragLineManager _dragLineManager16X9;
         private DragLineManager _dragLineManager4X3;
+        private HoldCompletionRingManager _holdCompletionRingManager16X9;
+        private HoldCompletionRingManager _holdCompletionRingManager4X3;
         private HoldTriangleManager _holdTriangleManager16X9;
         private HoldTriangleManager _holdTriangleManager4X3;
         private NoteSpawner _noteSpawner16X9;
@@ -75,6 +78,10 @@ namespace CCE.Storyboard
             _holdTriangleManager4X3 =
                 new HoldTriangleManager(triangleMesh, triangleMaterial, _noteSpawner4X3,
                     _chartToScreenCoordinatesConverter4X3, _scanlineRenderer4X3);
+            _holdCompletionRingManager16X9 =
+                new HoldCompletionRingManager(quadMesh, holdCompletionRingMaterial, _noteSpawner16X9, Camera.main);
+            _holdCompletionRingManager4X3 =
+                new HoldCompletionRingManager(quadMesh, holdCompletionRingMaterial, _noteSpawner4X3, Camera.main);
             _audioManager = AudioManagerProvider.AudioManager;
             _timeTracker = new TimeTracker(_chart, _audioManager);
         }
@@ -103,6 +110,8 @@ namespace CCE.Storyboard
 
             _holdTriangleManager4X3.Render(time);
             _holdTriangleManager16X9.Render(time);
+            _holdCompletionRingManager4X3.Render(time);
+            _holdCompletionRingManager16X9.Render(time);
             if (_audioManager.IsPlaying) timeSlider.SetValueWithoutNotify((float)(time / _audioManager.MaxTime));
         }
 

@@ -27,6 +27,7 @@ namespace CCE.Charting.Scene
         [SerializeField] private TMP_Text pageText;
         [SerializeField] private Mesh triangleMesh;
         [SerializeField] private Material triangleMaterial;
+        [SerializeField] private Material holdCompletionRingMaterial;
         private readonly List<IChartChangedListener> _chartChangedListeners = new();
         private IAudioManager _audioManager;
         private Chart _chart;
@@ -34,6 +35,7 @@ namespace CCE.Charting.Scene
         private DragLineManager _dragLineManager;
         private IEditAreaRenderer _editAreaRenderer;
         private ILevelRenderer _editModeRenderer;
+        private HoldCompletionRingManager _holdCompletionRingManager;
         private HoldTriangleManager _holdTriangleManager;
         private NoteSpawner _noteSpawner;
         private ILevelRenderer _playbackRenderer;
@@ -69,6 +71,8 @@ namespace CCE.Charting.Scene
             _scanlineRenderer = new ScanlineRenderer(scanline, _chartToScreenConverter);
             _holdTriangleManager = new HoldTriangleManager(triangleMesh, triangleMaterial, _noteSpawner,
                 _chartToScreenConverter, _scanlineRenderer);
+            _holdCompletionRingManager =
+                new HoldCompletionRingManager(quadMesh, holdCompletionRingMaterial, _noteSpawner, Camera.main);
             _playbackRenderer = new PlaybackRenderer(_noteSpawner, _chartToScreenConverter);
 
             _audioManager = AudioManagerProvider.AudioManager;
@@ -158,6 +162,7 @@ namespace CCE.Charting.Scene
                 ? pageProgress
                 : 1.0f - pageProgress));
             _holdTriangleManager.Render(_timeTracker.CurrentTime);
+            _holdCompletionRingManager.Render(_timeTracker.CurrentTime);
 
             timelineSlider.SetValueWithoutNotify((float)(timeTracker.CurrentTime / timeTracker.MaxTime));
             pageText.text = (timeTracker.CurrentPageIndex + 1).ToString();
