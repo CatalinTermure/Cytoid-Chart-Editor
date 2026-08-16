@@ -8,23 +8,25 @@ namespace CCE.Rendering
 {
     public class PoolSizes
     {
+        public int CDragChildPoolSize;
+        public int CDragHeadPoolSize;
         public int ClickNotePoolSize;
+        public int DragChildPoolSize;
+        public int DragHeadPoolSize;
+        public int FlickNotePoolSize;
         public int HoldNotePoolSize;
         public int LongHoldNotePoolSize;
-        public int DragHeadPoolSize;
-        public int DragChildPoolSize;
-        public int FlickNotePoolSize;
-        public int CDragHeadPoolSize;
-        public int CDragChildPoolSize;
     }
 
     public class ChartObjectPool
     {
+        private readonly List<Queue<GameObject>> _notePools;
         private readonly List<int> _poolSizes;
         private readonly List<GameObject> _prefabs;
-        private readonly List<Queue<GameObject>> _notePools;
 
-        protected ChartObjectPool() { }
+        protected ChartObjectPool()
+        {
+        }
 
         public ChartObjectPool(NotePrefabs prefabs, PoolSizes poolSizes = null)
         {
@@ -40,7 +42,8 @@ namespace CCE.Rendering
                 CDragChildPoolSize = CDragChildPoolSize
             };
 
-            _poolSizes = new List<int>(new int[] {
+            _poolSizes = new List<int>(new[]
+            {
                 poolSizes.ClickNotePoolSize,
                 poolSizes.HoldNotePoolSize,
                 poolSizes.LongHoldNotePoolSize,
@@ -50,7 +53,8 @@ namespace CCE.Rendering
                 poolSizes.CDragHeadPoolSize,
                 poolSizes.CDragChildPoolSize
             });
-            _prefabs = new List<GameObject>(new GameObject[] {
+            _prefabs = new List<GameObject>(new[]
+            {
                 prefabs.ClickNote,
                 prefabs.HoldNote,
                 prefabs.LongHoldNote,
@@ -61,10 +65,7 @@ namespace CCE.Rendering
                 prefabs.DragChildNote
             });
             _notePools = new List<Queue<GameObject>>(_poolSizes.Count);
-            for (var i = 0; i < _poolSizes.Count; i++)
-            {
-                _notePools.Add(new Queue<GameObject>(_poolSizes[i]));
-            }
+            for (var i = 0; i < _poolSizes.Count; i++) _notePools.Add(new Queue<GameObject>(_poolSizes[i]));
 
             InitializePool();
         }
@@ -80,10 +81,7 @@ namespace CCE.Rendering
         // TODO: see if making this virtual has any performance impact
         public virtual void ReturnToPool(GameObject obj, NoteType type)
         {
-            if (!obj)
-            {
-                return;
-            }
+            if (!obj) return;
 
             if (_notePools[(int)type].Count < _poolSizes[(int)type])
             {
@@ -100,11 +98,12 @@ namespace CCE.Rendering
         {
             for (var i = 0; i < 8; i++)
             {
-                _prefabs[i].SetActive(false);
                 _notePools[i].Clear();
                 for (var j = 0; j < _poolSizes[i]; j++)
                 {
-                    _notePools[i].Enqueue(Object.Instantiate(_prefabs[i]));
+                    var obj = Object.Instantiate(_prefabs[i]);
+                    obj.SetActive(false);
+                    _notePools[i].Enqueue(obj);
                 }
             }
         }
