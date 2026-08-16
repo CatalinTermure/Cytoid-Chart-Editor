@@ -17,6 +17,8 @@ namespace CCE.Rendering
             var screenWidth = chartToScreenCoordinatesConverter.AspectRatio *
                               chartToScreenCoordinatesConverter.ScreenSize;
             lineRenderer.positionCount = 2;
+            // TODO: Make the width accurate with Cytoid
+            lineRenderer.startWidth = lineRenderer.endWidth = 0.1f;
             lineRenderer.SetPosition(0, new Vector3(-screenWidth / 2, 0, 0));
             lineRenderer.SetPosition(1, new Vector3(screenWidth / 2, 0, 0));
         }
